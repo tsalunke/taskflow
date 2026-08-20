@@ -1,0 +1,8 @@
+@if (task(); as t) {
+  <h2>{{ t.title | titlecase }}</h2>
+  <p>{{ t.description }}</p>
+  <p>{{ t.priority | priorityLabel }}</p>
+  <p>Due: {{ t.dueDate | date: 'fullDate' }}</p>
+} @else {
+  <p>Loading task…</p>
+}

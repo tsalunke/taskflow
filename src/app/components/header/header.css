@@ -1,0 +1,25 @@
+:host {
+  display: block;
+  padding: 36px max(20px, calc((100% - 1120px) / 2));
+  border-bottom: 1px solid rgba(23, 37, 47, 0.08);
+  background: rgba(255, 253, 248, 0.7);
+}
+
+h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1::after {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 0 6px 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  content: '';
+}

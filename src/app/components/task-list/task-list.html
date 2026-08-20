@@ -1,0 +1,32 @@
+<h2>Tasks ({{ completedCount() }}/{{ tasks().length }} completed)</h2>
+
+@if (loading()) {
+  <p>Loading tasks…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <ul>
+    @for (task of tasks(); track task.id) {
+      <li [class.completed]="task.completed">
+        <a [routerLink]="['/tasks', task.id]">{{ task.title | titlecase }}</a>
+        @switch (task.priority) {
+          @case ('low') {
+            <span>🟢 Low</span>
+          }
+          @case ('medium') {
+            <span>🟡 Medium</span>
+          }
+          @case ('high') {
+            <span>🔴 High</span>
+          }
+        }
+        <p>{{ task.priority | priorityLabel }} · Due {{ task.dueDate | date: 'mediumDate' }}</p>
+        <button (click)="toggleCompletion(task)">
+          {{ task.completed ? 'Mark incomplete' : 'Mark complete' }}
+        </button>
+      </li>
+    } @empty {
+      <li>No tasks yet.</li>
+    }
+  </ul>
+}

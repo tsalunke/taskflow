@@ -1,0 +1,46 @@
+.dashboard {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(32px, 7vw, 84px);
+  border: 1px solid rgba(23, 37, 47, 0.1);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.dashboard::before {
+  position: absolute;
+  top: -80px;
+  right: -55px;
+  width: 220px;
+  height: 220px;
+  border: 30px solid rgba(184, 217, 199, 0.42);
+  border-radius: 50%;
+  content: '';
+}
+
+h1,
+p {
+  position: relative;
+  z-index: 1;
+}
+h1 {
+  max-width: 620px;
+  margin: 0 0 20px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 7vw, 5.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+p {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+a {
+  color: var(--coral-dark);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
